@@ -1,7 +1,7 @@
 # A stage, not COPY --from=<image>: Dependabot only updates FROM lines.
 FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 AS uv
 
-FROM python:3.13.17-slim-trixie@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962 AS builder
+FROM python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS builder
 
 COPY --from=uv /uv /bin/uv
 
@@ -39,7 +39,7 @@ RUN DJANGO_SECRET_KEY=collectstatic DJANGO_DEBUG=false DJANGO_ALLOWED_HOSTS= \
 
 RUN .venv/bin/python -m compileall -q .
 
-FROM python:3.13.17-slim-trixie@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962 AS runtime
+FROM python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS runtime
 
 # Debian fixes land before the base image is rebuilt; pip is unused at runtime (uv installs).
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade --yes \
